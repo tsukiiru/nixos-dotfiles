@@ -649,7 +649,7 @@ enableUserTheming = false
 [theme]
 builtin = "Noctalia"
 community_palette = "Kanagawa Paper"
-mode = "auto"
+mode = "light"
 source = "community"
 wallpaper_scheme = "soft"
 

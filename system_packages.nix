@@ -1,8 +1,13 @@
-{ pkgs, ... }: with pkgs;
+# i'll tidy this up i promise!!! TwT
+
+{
+  pkgs,
+  ...
+}:
+with pkgs;
 [
   # cli
   git
-  tealdeer
   bat
   eza
   tree
@@ -14,6 +19,7 @@
   jq
   nodejs_22
   localsend
+  direnv
 
   # tui
   btop
@@ -33,15 +39,18 @@
   wireguard-tools
 
   # wine
-  wineWow64Packages.stable
-  winetricks
-  libstrangle
+  #wineWow64Packages.stable
+  #winetricks
+  #libstrangle
+
+  # manpages
+  tealdeer
+  man-pages-posix
 
   # media
   imagemagick
   imv
-  #gimp
-  #aseprite
+  aseprite
   #blender
   #blockbench
   ffmpeg

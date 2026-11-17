@@ -3,31 +3,6 @@ return {
 		"mason-org/mason.nvim",
 		config = function()
 			require("mason").setup()
-
-			--- packages to install automatically
-			local packages = {
-				"nil",
-				"prettier",
-				"nixfmt",
-				"kdlfmt",
-				"stylua",
-				"biome",
-				"taplo",
-			}
-			local reg = require("mason-registry")
-			local to_install = {}
-
-			reg.refresh()
-
-			for pkg in pairs(packages) do
-				if reg.has_package(pkg) and not reg.is_installed(pkg) then
-					table.insert(to_install, pkg)
-				end
-			end
-
-			if #to_install > 0 then
-				vim.cmd(string.format("MasonInstall %s", table.concat(to_install, " ")))
-			end
 		end,
 	},
 
@@ -35,20 +10,22 @@ return {
 		"mason-org/mason-lspconfig.nvim",
 		dependencies = { "mason-org/mason.nvim" },
 		config = function()
-			require("mason-lspconfig").setup()
+			require("mason-lspconfig").setup({
+				ensure_installed = {},
+			})
 		end,
 	},
 
 	{
 		"neovim/nvim-lspconfig",
 		event = { "BufReadPost", "BufNewFile" },
-		dependencies = { "mason-org/mason-lspconfig.nvim", "saghen/blink.cmp" },
+		dependencies = { "saghen/blink.cmp" },
 
 		vim.lsp.config("*", {
 			capabilities = vim.tbl_deep_extend(
 				"force",
 				vim.lsp.protocol.make_client_capabilities(),
-				require("blink.cmp").get_lsp_capabilities(),
+				require("blink.cmp").get_lsp_capabilities(null, true),
 				{
 					textDocument = {
 						semanticTokens = {
@@ -59,15 +36,52 @@ return {
 			),
 		}),
 
-		vim.lsp.config("lua_ls", {
+		vim.lsp.config("clangd", {
+			filetypes = {
+				"c",
+				"cpp",
+			},
+			cmd = {
+				"clangd",
+				"--background-index",
+				"--clang-tidy",
+				"--header-insertion=iwyu",
+				"--completion-style=detailed",
+				"--function-arg-placeholders=1",
+				"--fallback-style=llvm",
+				"--log=error",
+			},
+		}),
+
+		vim.lsp.config("rust_analyzer", {
 			settings = {
-				Lua = {
-					diagnostics = {
-						globals = { "vim" },
+				["rust-analyzer"] = {
+					imports = {
+						granularity = {
+							group = "module",
+						},
+						prefix = "self",
+					},
+					cargo = {
+						buildScripts = {
+							enable = true,
+						},
+					},
+					procMacro = {
+						enable = true,
 					},
 				},
 			},
 		}),
+
+		config = function()
+			if not vim.lsp.is_enabled("clangd") then
+				vim.lsp.enable("clangd", clangd_opts)
+			end
+			if not vim.lsp.is_enabled("rust_analyzer") then
+				vim.lsp.enable("rust_analyzer")
+			end
+		end,
 	},
 
 	{

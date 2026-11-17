@@ -14,7 +14,7 @@ return {
 					css = { "prettier" },
 					python = { "black" },
 					kdl = { "kdlfmt" },
-					nix = { "nixfmt" },
+				nix = { "nixfmt" },
 					json = { "prettier" },
 				},
 				format_on_save = {

@@ -78,6 +78,7 @@ in
     };
     sessionVariables = rec {
       XDG_BIN_HOME = "$HOME/.local/bin";
+      # local binary path, yay! :3
       PATH = [
         "${XDG_BIN_HOME}"
       ];
@@ -91,6 +92,7 @@ in
         curl
       ];
     };
+
     niri.enable = true;
     bash.interactiveShellInit = ''
       if [[ $(${pkgs.procps}/bin/ps --no-header --pid=$PPID --format=comm) != "fish" && -z ''${BASH_EXECUTION_STRING} ]]
