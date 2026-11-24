@@ -267,6 +267,9 @@ position = "bottom_center"
 [control_center]
 circular_avatar = false
 
+    [control_center.media]
+    show_visualizer = false
+
 [desktopWidgets]
 enabled = false
 gridSnap = false
@@ -514,7 +517,7 @@ overlayLayer = true
 
 [plugins]
 autoUpdate = false
-enabled = [ "noctalia/bongocat" ]
+enabled = [ "noctalia/bongocat", "liamwh/emoji-picker" ]
 notifyUpdates = true
 
 [sessionMenu]
@@ -649,8 +652,8 @@ enableUserTheming = false
 [theme]
 builtin = "Noctalia"
 community_palette = "Kanagawa Paper"
-mode = "light"
-source = "community"
+mode = "dark"
+source = "wallpaper"
 wallpaper_scheme = "soft"
 
     [theme.templates]
@@ -710,13 +713,13 @@ wallhavenSorting = "relevance"
 wallpaperChangeMode = "random"
 
     [wallpaper.default]
-    path = "/home/tsuki/nixos-dotfiles/config/Wallpapers/false-memory-2.webp"
+    path = "/home/tsuki/nixos-dotfiles/config/Wallpapers/Girls-Last-Tour-4.webp"
 
     [wallpaper.last]
-    path = "/home/tsuki/nixos-dotfiles/config/Wallpapers/false-memory-2.webp"
+    path = "/home/tsuki/nixos-dotfiles/config/Wallpapers/Girls-Last-Tour-4.webp"
 
     [wallpaper.monitors.HDMI-A-1]
-    path = "/home/tsuki/nixos-dotfiles/config/Wallpapers/false-memory-2.webp"
+    path = "/home/tsuki/nixos-dotfiles/config/Wallpapers/Girls-Last-Tour-4.webp"
 
     [[wallpaper.monitorDirectories]]
     directory = "/home/tsuki/.config/Wallpapers"

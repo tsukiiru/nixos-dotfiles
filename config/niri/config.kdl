@@ -85,7 +85,7 @@ spawn-at-startup "fcitx5"
 hotkey-overlay {
     skip-at-startup
 }
-screenshot-path "~/Pictures/Screenshots/%Y-%m-%d:%H-%M.avif"
+screenshot-path "~/Pictures/Screenshots/%Y-%m-%d:%H-%M-%S.png"
 animations {
     workspace-switch {
         duration-ms 280
@@ -150,13 +150,10 @@ binds {
         spawn-sh "pkill fcitx5 || fcitx5"
     }
     Mod+Return {
-        spawn "alacritty"
+        spawn "foot"
     }
     Mod+Space {
         spawn "noctalia" "msg" "panel-toggle" "launcher"
-    }
-    Mod+E {
-        spawn "alacritty" "-e" "yazi"
     }
     Mod+W {
         spawn "noctalia" "msg" "panel-toggle" "session"

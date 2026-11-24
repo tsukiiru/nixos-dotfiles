@@ -15,17 +15,22 @@ with pkgs;
   fd
   fastfetch
   fontconfig
-  wget
+  #wget
   jq
   nodejs_22
   localsend
   direnv
+  fzf
 
   # tui
   btop
-  nix-tree
-  yazi
+  #nix-tree
+  #yazi
   neovim
+  tdf
+  ncspot
+  myx
+  concord-tui
 
   # archive
   p7zip
@@ -33,15 +38,23 @@ with pkgs;
 
   # terminal
   alacritty
+  foot
   tmux
+  grc
+
+  # fish
+  fishPlugins.grc
+  fishPlugins.pure
 
   # networking
   wireguard-tools
 
-  # wine
-  #wineWow64Packages.stable
-  #winetricks
-  #libstrangle
+  # ui
+  # qutebrowser
+  # no-(actually-good)-adblock? 3:
+  # cinny-desktop
+  # librewolf
+  # librewolf uses more base ram than zen,huhh???
 
   # manpages
   tealdeer
@@ -56,7 +69,6 @@ with pkgs;
   ffmpeg
   yt-dlp
   vlc
-  zathura
   davinci-resolve
 
   # study
@@ -66,12 +78,10 @@ with pkgs;
   # fonts
   nerd-fonts.monofur
 
-  # fun stuff
+  # other stuff
   sqlite
   xwayland-satellite
   goog # goog...
   fuzzel
   cbonsai # tree!!!
-  evtest
-  cinny-desktop
 ]
