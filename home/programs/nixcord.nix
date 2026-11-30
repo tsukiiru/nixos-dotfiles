@@ -4,7 +4,7 @@
   ];
 
   programs.nixcord = {
-    enable = false;
+    enable = true;
     discord.equicord.enable = true;
 
     quickCss = ''

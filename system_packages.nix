@@ -14,13 +14,11 @@ with pkgs;
   ripgrep
   fd
   fastfetch
-  fontconfig
-  #wget
   jq
-  nodejs_22
   localsend
   direnv
   fzf
+  pulseaudio
 
   # tui
   btop
@@ -50,17 +48,15 @@ with pkgs;
   wireguard-tools
 
   # ui
-  # qutebrowser
-  # no-(actually-good)-adblock? 3:
+  qutebrowser # no-origin-ublock? 3:
   # cinny-desktop
-  # librewolf
-  # librewolf uses more base ram than zen,huhh???
 
   # manpages
   tealdeer
   man-pages-posix
 
   # media
+  mpv
   imagemagick
   imv
   aseprite
@@ -68,7 +64,6 @@ with pkgs;
   #blockbench
   ffmpeg
   yt-dlp
-  vlc
   davinci-resolve
 
   # study

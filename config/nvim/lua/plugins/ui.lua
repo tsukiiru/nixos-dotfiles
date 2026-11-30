@@ -168,13 +168,20 @@ return {
 							fmt = function(str)
 								return str:lower()
 							end,
+							--[[
 							separator = {
 								left = left_separator(),
 								right = right_separator(),
 							},
+              ]]
 						},
 					},
-					lualine_b = { { "branch", separator = { right = right_separator() } } },
+					lualine_b = {
+						{
+							"branch",
+							--  separator = { right = right_separator() }
+						},
+					},
 					lualine_c = {
 						{
 							folder,

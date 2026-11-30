@@ -37,7 +37,7 @@ cursor {
 }
 prefer-no-csd
 layout {
-    gaps 24
+    gaps 36
     center-focused-column "never"
     default-column-width {
         proportion 0.5
@@ -70,10 +70,11 @@ window-rule {
     clip-to-geometry true
     draw-border-with-background false
     background-effect {
-        blur true
+        blur false
     }
 }
 blur {
+    off
     passes 1
     offset 3
     noise 0
@@ -81,7 +82,6 @@ blur {
 }
 spawn-at-startup "noctalia"
 spawn-at-startup "fcitx5"
-// spawn-at-startup "wlsunset" "-l" "21.0285" "-L" "105.8542" "-t" "4000" "-T" "4500"
 hotkey-overlay {
     skip-at-startup
 }
@@ -102,18 +102,19 @@ animations {
         spring damping-ratio=0.65 stiffness=300 epsilon=0.0001
     }
     screenshot-ui-open {
-        duration-ms 500
+        duration-ms 200
     }
     window-open {
-        duration-ms 400
+        duration-ms 300
         curve "cubic-bezier" 0.68 -0.55 0.265 1.55
     }
     window-close {
-        duration-ms 500
+        duration-ms 300
         curve "cubic-bezier" 0.68 -0.55 0.265 1.55
     }
 }
 recent-windows {
+    off
     highlight {
         padding 30
         corner-radius 10
@@ -126,7 +127,6 @@ recent-windows {
     }
 }
 window-rule {
-    match app-id="Windscribe$"
     match app-id="xdg-desktop-portal-gtk$"
     match app-id="org.pulseaudio.pavucontrol$"
     open-floating true
@@ -146,9 +146,6 @@ window-rule {
     block-out-from "screen-capture"
 }
 binds {
-    Alt+Space {
-        spawn-sh "pkill fcitx5 || fcitx5"
-    }
     Mod+Return {
         spawn "foot"
     }
@@ -162,13 +159,10 @@ binds {
         spawn "noctalia" "msg" "panel-toggle" "clipboard"
     }
     Mod+T {
-        spawn "noctalia" "ipc" "call" "launcher" "emoji"
+        spawn "noctalia" "msg" "panel-toggle" "liamwh/emoji-picker:desktop"
     }
     Mod+G {
         spawn "noctalia" "msg" "panel-toggle" "wallpaper"
-    }
-    Mod+R {
-        spawn "recorder.sh"
     }
     Mod+O repeat=false {
         toggle-overview
@@ -191,49 +185,16 @@ binds {
     Mod+L {
         focus-column-right
     }
-    Mod+Shift+H {
-        move-column-left
-    }
     Mod+Shift+J {
         move-column-to-workspace-down
     }
     Mod+Shift+K {
         move-column-to-workspace-up
     }
-    Mod+Shift+L {
-        move-column-right
-    }
-    Mod+Home {
-        focus-column-first
-    }
-    Mod+End {
-        focus-column-last
-    }
-    Mod+Shift+Home {
-        move-column-to-first
-    }
-    Mod+Shift+End {
-        move-column-to-last
-    }
-    Mod+WheelScrollDown cooldown-ms=150 {
-        focus-workspace-down
-    }
-    Mod+WheelScrollUp cooldown-ms=150 {
-        focus-workspace-up
-    }
-    Mod+Shift+WheelScrollDown cooldown-ms=150 {
-        focus-column-right
-    }
-    Mod+Shift+WheelScrollUp cooldown-ms=150 {
-        focus-column-left
-    }
-    Mod+Tab {
-        focus-workspace-previous
-    }
-    Mod+BracketLeft {
+    Mod+Shift+H {
         consume-or-expel-window-left
     }
-    Mod+BracketRight {
+    Mod+Shift+L {
         consume-or-expel-window-right
     }
     Mod+Comma {
@@ -270,16 +231,22 @@ binds {
         switch-focus-between-floating-and-tiling
     }
     Print {
-        screenshot
+        screenshot show-pointer=false
     }
     Ctrl+Print {
-        screenshot-screen
+        screenshot-screen show-pointer=false
     }
     Alt+Print {
-        screenshot-window
+        screenshot-window show-pointer=false
     }
     Mod+Shift+E {
         quit
+    }
+    Mod+BracketLeft {
+        spawn "pactl" "set-sink-volume" "@DEFAULT_SINK@" "-5%"
+    }
+    Mod+BracketRight {
+        spawn "pactl" "set-sink-volume" "@DEFAULT_SINK@" "+5%"
     }
 }
 

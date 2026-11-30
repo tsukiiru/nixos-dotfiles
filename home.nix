@@ -16,4 +16,9 @@
     stateVersion = "25.05";
   }
   // import ./config/sourcing.nix { };
+
+  gtk = {
+    colorScheme = "dark";
+    cursorTheme = "BreezeX-RosePineDawn-Linux";
+  };
 }

@@ -45,7 +45,7 @@ in
         "devtools.debugger.remote-enabled" = true;
         "devtools.chrome.enabled" = true;
 
-        # change these back to true ONLY when you want transparent browser.
+        # change these to true ONLY when you want transparent browser.
         "zen.widget.linux.transparency" = false;
         "browser.tabs.allow_transparent_browser" = false;
       };
@@ -56,14 +56,14 @@ in
         packages = with firefox-addons; [
           ublock-origin
           yomitan
-          vimium # the goat,.... if only it's not disabled in some certain sites :/
+          vimium # the goat,... if only it's not disabled in some certain sites :/
         ];
       };
 
       sine = {
         enable = true;
         mods = [
-          "Zen Command Palette"
+          "Zen Command Palette" # very neat tool to open zen-only stuff without using mouse...
         ];
       };
 
@@ -77,9 +77,23 @@ in
             urls = [ { template = "https://github.com/search?q={searchTerms}"; } ];
             definedAliases = [ "@gh" ];
           };
+          jisho = {
+            name = "Jisho";
+            urls = [ { template = "https://jisho.org/search?&keyword={searchTerms}"; } ];
+            definedAliases = [ "@ji" ];
+          };
+          youtube = {
+            name = "Youtube";
+            urls = [ { template = "https://youtube.com/result?search_query={searchTerms}"; } ];
+            definedAliases = [ "@yt" ];
+          };
+
         };
       };
 
+      # removing most stuff, i think this will only work for people
+      # who only wants the tabs and the url bar displayed (like me :3)
+      # in other words, it'll look *really* bland for others
       userChrome = ''
         .zen-workspace-pinned-tabs-section,
         .zen-current-workspace-indicator,
@@ -94,8 +108,9 @@ in
         }
 
         .urlbar-background {
-          background: none !important;
-          background-color: none !important;
+          #urlbar: not([breakout-extend]) & {
+            background: none !important;
+          }
         }
 
         #urlbar[open][zen-floating-urlbar="true"] {
@@ -110,7 +125,7 @@ in
 
         #zen-tabbox-wrapper {
           margin: 0 !important;
-        }
+        }      
       '';
     };
   };

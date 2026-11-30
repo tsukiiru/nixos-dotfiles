@@ -36,7 +36,6 @@
       };
     */
     goog.url = "github:tsukiiru/goog";
-    buoyant.url = "github:tsukiiru/buoyant";
   };
 
   outputs =
@@ -44,8 +43,6 @@
       self,
       nixpkgs,
       home-manager,
-      goog,
-      buoyant,
       ...
     }:
     let
@@ -56,10 +53,7 @@
         inherit system;
         modules = [
           {
-            nixpkgs.overlays = [
-              goog.overlays.default
-              buoyant.overlays.default
-            ];
+            nixpkgs.overlays = [ inputs.goog.overlays.default ];
           }
           ./configuration.nix
           home-manager.nixosModules.home-manager
