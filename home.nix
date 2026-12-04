@@ -1,6 +1,6 @@
-{ lib, ... }:
+{ lib, inputs, ... }:
 {
-  imports = import ./home/imports.nix { } ++ [ ./home/portals.nix ];
+  imports = import ./home/imports.nix { inherit inputs; } ++ [ ./home/portals.nix ];
 
   nixpkgs.config.allowUnfreePredicate =
     pkg:

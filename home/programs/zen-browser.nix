@@ -84,7 +84,7 @@ in
           };
           youtube = {
             name = "Youtube";
-            urls = [ { template = "https://youtube.com/result?search_query={searchTerms}"; } ];
+            urls = [ { template = "https://youtube.com/results?search_query={searchTerms}"; } ];
             definedAliases = [ "@yt" ];
           };
 

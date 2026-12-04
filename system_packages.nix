@@ -26,16 +26,32 @@ with pkgs;
   #yazi
   neovim
   tdf
-  ncspot
-  myx
+  #ncspot
+  #myx
   concord-tui
+
+  # music
+  alsa-utils
+  mpd
+  mpc
+  rmpc
+  mpd-mpris
+
+  # wm
+  swaybg
+  slurp
+  grim
+  wl-clipboard
+  wayfreeze
+  egl-wayland
+  rofi
 
   # archive
   p7zip
   unzip
 
   # terminal
-  alacritty
+  # alacritty
   foot
   tmux
   grc
@@ -48,7 +64,7 @@ with pkgs;
   wireguard-tools
 
   # ui
-  qutebrowser # no-origin-ublock? 3:
+  qutebrowser # no-origin-ublocker? 3:
   # cinny-desktop
 
   # manpages
@@ -56,6 +72,8 @@ with pkgs;
   man-pages-posix
 
   # media
+  chafa
+  # ueberzugpp
   mpv
   imagemagick
   imv
@@ -77,6 +95,6 @@ with pkgs;
   sqlite
   xwayland-satellite
   goog # goog...
-  fuzzel
   cbonsai # tree!!!
+  file
 ]

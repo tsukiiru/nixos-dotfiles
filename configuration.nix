@@ -1,6 +1,5 @@
 {
   pkgs,
-  config,
   lib,
   ...
 }:
@@ -32,7 +31,6 @@ in
 
   boot = {
     kernelParams = [
-      "nvidia-drm.modeset=1"
       "nvidia-drm.fbdev=1"
     ];
     loader = {
@@ -93,7 +91,9 @@ in
       ];
     };
 
+    mango.enable = true;
     niri.enable = true;
+
     bash.interactiveShellInit = ''
       if [[ $(${pkgs.procps}/bin/ps --no-header --pid=$PPID --format=comm) != "fish" && -z ''${BASH_EXECUTION_STRING} ]]
         then
@@ -144,9 +144,9 @@ in
     nvidia = {
       modesetting.enable = true;
       open = false;
-      package = config.boot.kernelPackages.nvidiaPackages.legacy_535;
+      branch = "legacy_535";
       powerManagement.enable = false;
-      nvidiaSettings = true;
+      nvidiaSettings = false;
     };
 
   };

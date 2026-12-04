@@ -10,6 +10,7 @@
       ls = "eza --icons";
       nrs = "sudo nixos-rebuild switch --impure --flake ~/nixos-dotfiles#flake-btw";
       live-server = "nix shell nixpkgs#python3 -c python3 -m http.server 8000 --directory";
+      mango = "WLR_DRM_DEVICES=/dev/dri/card1 WLR_RENDERER_ALLOW_SOFTWARE=1 mango";
     };
 
     plugins = [
