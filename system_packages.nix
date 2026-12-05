@@ -96,5 +96,4 @@ with pkgs;
   xwayland-satellite
   goog # goog...
   cbonsai # tree!!!
-  file
 ]

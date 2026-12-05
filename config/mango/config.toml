@@ -1,10 +1,10 @@
 [global]
 exec_once = [
-  "mangobar",
-  "swaybg -i $(cat $HOME/.cache/wp) -m fill",
-  "wl-paste --type image --watch cliphist store",
-  "wl-paste --type text --watch cliphist store",
-  "fcitx5",
+"mangobar",
+"swaybg -i $(cat $HOME/.cache/wp) -m fill",
+"wl-paste --type image --watch cliphist store",
+"wl-paste --type text --watch cliphist store",
+"fcitx5"
 ]
 
 # Window effect
@@ -25,9 +25,11 @@ shadows_blur = 15
 shadows_position_x = 0
 shadows_position_y = 0
 shadows_color = 0x000000ff
+border_radius = 6
 no_radius_when_single = 0
 focused_opacity = 1.0
 unfocused_opacity = 1.0
+dim_enable = 0
 dim_focused_color = 0x00000000
 dim_unfocused_color = 0x00000055
 
@@ -168,6 +170,7 @@ global_color = 0xb153a7ff
 overlay_color = 0x14a57cff
 
 [env]
+# "WLR_DRM_DEVICES" = "/dev/dri/card0"
 
 [bind.default]
 "SUPER+r" = "reload_config"
@@ -246,10 +249,12 @@ overlay_color = 0x14a57cff
 
 "SUPER+v" = "spawn,$HOME/.config/mango/scripts/fzft.sh hist"
 "SUPER+g" = "spawn,$HOME/.config/mango/scripts/fzft.sh wp"
+"SUPER+m" = "spawn,$HOME/.config/mango/scripts/music.sh"
 
-"NONE+print" = "spawn,$HOME/.config/mango/scripts/screenshot.sh"
-"ALT+print" = "spawn,$HOME/.config/mango/scripts/screenshot.sh region"
-"CTRL+print" = "spawn,$HOME/.config/mango/scripts/screenshot.sh window"
+# my keeb doesn't have print key soooooo
+"NONE+end" = "spawn,$HOME/.config/mango/scripts/screenshot.sh"
+"ALT+end" = "spawn,$HOME/.config/mango/scripts/screenshot.sh region"
+"CTRL+end" = "spawn,$HOME/.config/mango/scripts/screenshot.sh window"
 
 # layouts: tile,scroller,grid,deck,monocle,center_tile,vertical_tile,vertical_scroller
 [[rule.tag_rule]]
