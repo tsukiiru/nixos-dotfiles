@@ -31,13 +31,6 @@
       url = "github:mangowm/mangobar";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-
-    /*
-      niri = {
-        url = "github:epireyn/niri-flake";
-        inputs.nixpkgs.follows = "nixpkgs";
-      };
-    */
     goog.url = "github:tsukiiru/goog";
   };
 

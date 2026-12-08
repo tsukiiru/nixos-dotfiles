@@ -4,7 +4,16 @@
   ...
 }:
 let
+  # define some packages :3
   sys_pkgs = import ./system_packages.nix pkgs;
+  fonts_pkgs = with pkgs; [
+    nerd-fonts.monofur
+
+    noto-fonts-cjk-sans
+    noto-fonts-cjk-serif
+    noto-fonts-color-emoji
+  ];
+
   milk = pkgs.fetchFromGitHub {
     owner = "tsukiiru";
     repo = "MilkGrub";
@@ -69,6 +78,8 @@ in
     xserver.videoDrivers = [ "nvidia" ];
   };
 
+  fonts.packages = fonts_pkgs;
+
   environment = {
     systemPackages = sys_pkgs;
     variables = {
@@ -92,7 +103,7 @@ in
     };
 
     mango.enable = true;
-    niri.enable = true;
+    niri.enable = false;
 
     bash.interactiveShellInit = ''
       if [[ $(${pkgs.procps}/bin/ps --no-header --pid=$PPID --format=comm) != "fish" && -z ''${BASH_EXECUTION_STRING} ]]
@@ -144,7 +155,7 @@ in
     nvidia = {
       modesetting.enable = true;
       open = false;
-      branch = "legacy_535";
+      branch = "legacy_535"; # old branch since i'm BROKE
       powerManagement.enable = false;
       nvidiaSettings = false;
     };

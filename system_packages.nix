@@ -19,6 +19,7 @@ with pkgs;
   direnv
   fzf
   pulseaudio
+  zathura
 
   # tui
   btop
@@ -88,12 +89,8 @@ with pkgs;
   anki
   obsidian
 
-  # fonts
-  nerd-fonts.monofur
-
   # other stuff
   sqlite
-  xwayland-satellite
   goog # goog...
   cbonsai # tree!!!
 ]
