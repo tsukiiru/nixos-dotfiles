@@ -20,4 +20,4 @@ esac
 
 wl-copy < "$filepath"
 
-mangonag -T 2000 -m "Saved screenshot to $filepath!" -y overlay -s "" -f "Monofur Nerd Font 15"
+notify-send -t 2000 "Saved screenshot to $filepath!"

@@ -46,6 +46,9 @@ with pkgs;
   wayfreeze
   egl-wayland
   rofi
+  mako
+  libnotify
+  bc
 
   # archive
   p7zip
@@ -90,7 +93,6 @@ with pkgs;
   obsidian
 
   # other stuff
-  sqlite
   goog # goog...
   cbonsai # tree!!!
 ]

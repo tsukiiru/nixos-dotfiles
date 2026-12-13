@@ -1,13 +1,10 @@
-{ inputs, config, ... }:
-let
-  homeDir = config.home.homeDirectory;
-in
+{ inputs, ... }:
 {
   imports = [
     inputs.noctalia.homeModules.default
   ];
 
   programs.noctalia = {
-    enable = true;
+    enable = false;
   };
 }
