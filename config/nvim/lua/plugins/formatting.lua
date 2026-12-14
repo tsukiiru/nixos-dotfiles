@@ -14,7 +14,7 @@ return {
 					css = { "prettier" },
 					python = { "black" },
 					kdl = { "kdlfmt" },
-				nix = { "nixfmt" },
+					nix = { "nixfmt" },
 					json = { "prettier" },
 				},
 				format_on_save = {
@@ -31,18 +31,6 @@ return {
 					timeout_ms = 1000,
 				})
 			end, { desc = "format file or range (visual mode)" })
-		end,
-	},
-	{
-		"cappyzawa/trim.nvim",
-		config = function()
-			require("trim").setup({
-				trim_on_write = false,
-				highlight = false,
-				patterns = {
-					[[%s/\(\n\n\)\n\+/\1/]], -- replace multiple blank lines with a single line
-				},
-			})
 		end,
 	},
 }

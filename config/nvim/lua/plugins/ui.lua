@@ -66,61 +66,6 @@ return {
 		end,
 	},
 
-	{
-		"folke/snacks.nvim",
-		lazy = false,
-		priority = 1000,
-
-		opts = {},
-	},
-
-	{
-		"rcarriga/nvim-notify",
-		event = "VeryLazy",
-		opts = {
-			background_colour = "None",
-			stages = "slide",
-		},
-	},
-
-	{
-
-		"folke/noice.nvim",
-		event = "VeryLazy",
-		dependencies = {
-			"folke/snacks.nvim",
-			"rcarriga/nvim-notify",
-		},
-
-		opts = {
-			lsp = {
-				override = {
-					["vim.lsp.util.convert_input_to_markdown_lines"] = true,
-					["vim.lsp.util.stylize_markdown"] = true,
-					["cmp.entry.get_documentation"] = true,
-				},
-			},
-			routes = {
-				{
-					filter = {
-						event = "msg_show",
-						any = {
-							{ find = "%d+L, %d+B" },
-							{ find = "; after #%d+" },
-							{ find = "; before #%d+" },
-						},
-					},
-					view = "mini",
-				},
-			},
-			presets = {
-				bottom_search = true,
-				command_palette = true,
-				long_message_to_split = true,
-			},
-		},
-	},
-
 	-- cool looking bar
 	{
 		"nvim-lualine/lualine.nvim",
@@ -242,36 +187,6 @@ return {
 		opts = {},
 	},
 
-	-- telescope
-	{
-		"nvim-telescope/telescope.nvim",
-		dependencies = { "nvim-treesitter/nvim-treesitter", "sharkdp/fd", "nvim-lua/plenary.nvim" },
-		config = function()
-			require("telescope").setup({
-				defaults = {
-					layout_strategy = "vertical",
-					layout_config = {
-						center = {
-							height = 1,
-							width = 1,
-							preview_cutoff = 40,
-							prompt_position = "top",
-						},
-					},
-				},
-			})
-			vim.api.nvim_set_hl(0, "TelescopeNormal", { bg = "none" })
-			vim.api.nvim_set_hl(0, "TelescopePromptNormal", { bg = "none" })
-			vim.api.nvim_set_hl(0, "TelescopePreviewNormal", { bg = "none" })
-			vim.api.nvim_set_hl(0, "TelescopeResultsNormal", { bg = "none" })
-
-			vim.api.nvim_set_hl(0, "TelescopeBorder", { fg = "none", bg = "none" })
-			vim.api.nvim_set_hl(0, "TelescopePromptBorder", { fg = "none", bg = "none" })
-			vim.api.nvim_set_hl(0, "TelescopePreviewBorder", { fg = "none", bg = "none" })
-			vim.api.nvim_set_hl(0, "TelescopeResultsBorder", { fg = "none", bg = "none" })
-		end,
-	},
-
 	-- nvimtree
 	{
 		"nvim-tree/nvim-tree.lua",
@@ -329,22 +244,11 @@ return {
 					"neo-tree",
 					"notify",
 					"sidekick_terminal",
-					"snacks_dashboard",
-					"snacks_notif",
-					"snacks_terminal",
-					"snacks_win",
 					"toggleterm",
 					"trouble",
 				},
 				callback = function()
 					vim.b.miniindentscope_disable = true
-				end,
-			})
-
-			vim.api.nvim_create_autocmd("User", {
-				pattern = "SnacksDashboardOpened",
-				callback = function(data)
-					vim.b[data.buf].miniindentscope_disable = true
 				end,
 			})
 		end,
@@ -354,16 +258,6 @@ return {
 		"lukas-reineke/indent-blankline.nvim",
 		event = { "BufReadPost", "BufWritePost", "BufNewFile" },
 		opts = function()
-			Snacks.toggle({
-				name = "Indention Guides",
-				get = function()
-					return require("ibl.config").get_config(0).enabled
-				end,
-				set = function(state)
-					require("ibl").setup_buffer(0, { enabled = state })
-				end,
-			}):map("<leader>ug")
-
 			return {
 				indent = {
 					char = "│",
@@ -380,10 +274,6 @@ return {
 						"mason",
 						"neo-tree",
 						"notify",
-						"snacks_dashboard",
-						"snacks_notif",
-						"snacks_terminal",
-						"snacks_win",
 						"toggleterm",
 						"trouble",
 					},
@@ -396,58 +286,8 @@ return {
 	{
 		"nvim-mini/mini.animate",
 		event = "VeryLazy",
-		cond = vim.g.neovide == nil,
-		opts = function(_, opts)
-			-- don't use animate when scrolling with the mouse
-			local mouse_scrolled = false
-			for _, scroll in ipairs({ "Up", "Down" }) do
-				local key = "<ScrollWheel" .. scroll .. ">"
-				vim.keymap.set({ "", "i" }, key, function()
-					mouse_scrolled = true
-					return key
-				end, { expr = true })
-			end
-
-			vim.api.nvim_create_autocmd("FileType", {
-				pattern = "grug-far",
-				callback = function()
-					vim.b.minianimate_disable = true
-				end,
-			})
-			cursor =
-				{ enable = false },
-				-- schedule setting the mapping to override the default mapping from `keymaps.lua`
-				-- seems `keymaps.lua` is the last event to execute on `VeryLazy` and it overwrites it
-				vim.schedule(function()
-					Snacks.toggle({
-						name = "Mini Animate",
-						get = function()
-							return not vim.g.minianimate_disable
-						end,
-						set = function(state)
-							vim.g.minianimate_disable = not state
-						end,
-					}):map("<leader>ua")
-				end)
-
-			local animate = require("mini.animate")
-			return vim.tbl_deep_extend("force", opts, {
-				resize = {
-					timing = animate.gen_timing.linear({ duration = 50, unit = "total" }),
-				},
-				scroll = {
-					timing = animate.gen_timing.linear({ duration = 150, unit = "total" }),
-					subscroll = animate.gen_subscroll.equal({
-						predicate = function(total_scroll)
-							if mouse_scrolled then
-								mouse_scrolled = false
-								return false
-							end
-							return total_scroll > 1
-						end,
-					}),
-				},
-			})
+		config = function()
+			require("mini.animate").setup()
 		end,
 	},
 }

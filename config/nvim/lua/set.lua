@@ -37,4 +37,4 @@ vim.g.loaded_netrw = 1
 vim.g.loaded_netrwPlugin = 1
 
 -- enable hover events
-vim.opt.mousemoveevent = true
+vim.opt.mousemoveevent = false

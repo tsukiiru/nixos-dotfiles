@@ -18,6 +18,6 @@ require("lazy").setup({
 	-- colorscheme that will be used when installing plugins.
 	install = { colorscheme = { "kanagawa-paper-canvas" } },
 	-- automatically check for plugin updates
-	checker = { enabled = true },
+	checker = { enabled = false },
 	rocks = { enabled = false },
 })
