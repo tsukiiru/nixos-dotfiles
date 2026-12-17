@@ -1,6 +1,6 @@
 { ... }: {
   programs.fuzzel = {
-    enable = true;
+    enable = false;
     settings = {
       main = {
         font = "Monofur Nerd Font:size=14";

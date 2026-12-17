@@ -5,16 +5,7 @@
 }:
 let
   # define some packages :3
-  sys_pkgs = import ./system_packages.nix pkgs;
-  fonts_pkgs = with pkgs; [
-    nerd-fonts.monofur
-
-    noto-fonts-cjk-sans
-    noto-fonts-cjk-serif
-    noto-fonts-color-emoji
-  ];
-
-  milk = pkgs.fetchFromGitHub {
+  milk_grub = pkgs.fetchFromGitHub {
     owner = "tsukiiru";
     repo = "MilkGrub";
     rev = "28644023f74e4830d97ef3a551714fe6c984f02b";
@@ -24,24 +15,25 @@ in
 {
   imports = [
     /etc/nixos/hardware-configuration.nix
+    ./packages.nix
   ];
 
-  nixpkgs.config.allowUnfreePredicate =
-    pkg:
-    builtins.elem (lib.getName pkg) [
-      "aseprite"
-      "nvidia-x11"
-      "nvidia-settings"
-      "nvidia-kernel-modules"
-      "davinci-resolve"
-      "obsidian"
-    ];
-  nixpkgs.config.nvidia.acceptLicense = true;
+  nixpkgs.config = {
+    allowUnfreePredicate =
+      pkg:
+      builtins.elem (lib.getName pkg) [
+        "aseprite"
+        "nvidia-x11"
+        "nvidia-settings"
+        "nvidia-kernel-modules"
+        "davinci-resolve"
+        "obsidian"
+      ];
+    nvidia.acceptLicense = true;
+  };
 
   boot = {
-    kernelParams = [
-      "nvidia-drm.fbdev=1"
-    ];
+    kernelParams = [ "nvidia-drm.fbdev=1" ];
     loader = {
       efi.canTouchEfiVariables = true;
       grub = {
@@ -49,22 +41,22 @@ in
         efiSupport = true;
         devices = [ "nodev" ];
         useOSProber = true;
-        theme = milk;
+        theme = milk_grub;
       };
     };
   };
 
   networking = {
-    hostName = "izumi";
+    firewall.enable = true;
+    hostName = "aru";
     nameservers = [
       "1.1.1.1"
       "9.9.9.9"
-    ]; # set dns to cloudflare & quad9
+    ]; # screw you default isp provider >:3
     networkmanager.enable = true;
   };
 
   time.timeZone = "Asia/Ho_Chi_Minh";
-
   security.polkit.enable = true;
 
   services = {
@@ -73,33 +65,25 @@ in
       enable = true;
       pulse.enable = true;
     };
-    flatpak.enable = true;
-    getty.autologinUser = "tsuki";
+    flatpak.enable = false;
+    getty.autologinUser = "aru";
     xserver.videoDrivers = [ "nvidia" ];
   };
 
-  fonts.packages = fonts_pkgs;
-
   environment = {
-    systemPackages = sys_pkgs;
     variables = {
       EDITOR = "nvim";
     };
     sessionVariables = rec {
       XDG_BIN_HOME = "$HOME/.local/bin";
-      # local binary path, yay! :3
-      PATH = [
-        "${XDG_BIN_HOME}"
-      ];
+      PATH = [ "${XDG_BIN_HOME}" ];
     };
   };
 
   programs = {
     nix-ld = {
       enable = true;
-      libraries = with pkgs; [
-        curl
-      ];
+      libraries = with pkgs; [ curl ];
     };
 
     mango.enable = true;
@@ -135,7 +119,7 @@ in
   xdg.portal.enable = true;
 
   users = {
-    users.tsuki = {
+    users.aru = {
       isNormalUser = true;
       extraGroups = [
         "wheel"

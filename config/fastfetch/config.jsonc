@@ -9,7 +9,7 @@
     "break",
     {
       "type": "custom",
-      "format": "        ,--.\n,--,--, `--',--.  ,--.,---.  ,---.\n|      \\,--. \\  `'  /| .-. |(  .-'\n|  ||  ||  | /  /.  \\' '-' '.-'  `)\n`--''--'`--''--'  '--'`---' `----'"
+      "format": "          {#cyan}▀▀{#}                   \n    {#cyan}████▄ ██▀██{#} {#magenta}██▀ ▄███▄{#} {#green}▄██▀█{#}\n    {#cyan}██ ██ ██{#}  {#magenta}███   ██{#} {#green}██ ▀███▄{#}\n   {#cyan}▄██ ▀█▄█{#}{#magenta}█▄██ ██▄{#}{#green}▄▀███▀█▄▄██▀{#}"
     },
     "break",
     {
@@ -21,7 +21,7 @@
     "break",
     {
       "type": "users",
-      "format": "             haii {#magenta}{#bright_}{name}{#}{#}!",
+      "format": "           ohayo {#magenta}{#bright_}{name}{#}{#}! :3",
       "key": " "
     },
     {

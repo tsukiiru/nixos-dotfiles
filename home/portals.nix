@@ -1,11 +1,13 @@
 { pkgs, ... }: {
   xdg = {
-    configFile."xdg-desktop-portal/niri-portals.conf".text = ''
-      [preferred]
-      default=gtk
-      org.freedesktop.impl.portal.FileChooser=gtk
-      org.freedesktop.impl.portal.ScreenCast=gnome
-    '';
+    /*
+      configFile."xdg-desktop-portal/niri-portals.conf".text = ''
+        [preferred]
+        default=gtk
+        org.freedesktop.impl.portal.FileChooser=gtk
+        org.freedesktop.impl.portal.ScreenCast=gnome
+      '';
+    */
     portal.config = {
       enable = true;
       extraPortals = [

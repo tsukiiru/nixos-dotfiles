@@ -1,5 +1,5 @@
 {
-  description = "flake to keep your head cool even in the most scorchingly hot weather! :3";
+  description = "a college student's personal flake with pretty much all the necessary stuff";
 
   inputs = {
     nixpkgs.url = "nixpkgs/nixos-unstable";
@@ -60,7 +60,7 @@
             home-manager = {
               useGlobalPkgs = false;
               useUserPackages = true;
-              users.tsuki = import ./home.nix;
+              users.aru = import ./home.nix;
               extraSpecialArgs = { inherit inputs; };
               backupFileExtension = "backup";
             };

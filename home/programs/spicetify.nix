@@ -40,7 +40,7 @@ in
   ];
 
   programs.spicetify = {
-    enable = true;
+    enable = false;
 
     enabledExtensions = with spicePkgs.extensions; [
       adblock

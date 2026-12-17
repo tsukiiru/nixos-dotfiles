@@ -56,6 +56,7 @@ in
         packages = with firefox-addons; [
           ublock-origin
           yomitan
+          stylus
           vimium # the goat,... if only it's not disabled in some certain sites :/
         ];
       };
@@ -87,13 +88,12 @@ in
             urls = [ { template = "https://youtube.com/results?search_query={searchTerms}"; } ];
             definedAliases = [ "@yt" ];
           };
-
         };
       };
 
       # removing most stuff, i think this will only work for people
       # who only wants the tabs and the url bar displayed (like me :3)
-      # in other words, it'll look *really* bland for others
+      # in other words, the config will look *really* bland for most ppl
       userChrome = ''
         .zen-workspace-pinned-tabs-section,
         .zen-current-workspace-indicator,
