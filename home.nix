@@ -11,8 +11,8 @@
     ];
 
   home = {
-    username = "aru";
-    homeDirectory = "/home/aru";
+    username = "tsuki";
+    homeDirectory = "/home/tsuki";
     stateVersion = "25.05";
   }
   // import ./config/sourcing.nix { };

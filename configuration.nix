@@ -66,7 +66,7 @@ in
       pulse.enable = true;
     };
     flatpak.enable = false;
-    getty.autologinUser = "aru";
+    getty.autologinUser = "tsuki";
     xserver.videoDrivers = [ "nvidia" ];
   };
 
@@ -119,7 +119,7 @@ in
   xdg.portal.enable = true;
 
   users = {
-    users.aru = {
+    users.tsuki = {
       isNormalUser = true;
       extraGroups = [
         "wheel"

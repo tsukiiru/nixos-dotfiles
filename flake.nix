@@ -60,7 +60,7 @@
             home-manager = {
               useGlobalPkgs = false;
               useUserPackages = true;
-              users.aru = import ./home.nix;
+              users.tsuki = import ./home.nix;
               extraSpecialArgs = { inherit inputs; };
               backupFileExtension = "backup";
             };
